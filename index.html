@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AttendEase | Attendance Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home">Attend<span>Ease</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#home">Dashboard</a>
+      <a href="#subjects">My Subjects</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <p class="eyebrow">STUDENT ATTENDANCE TRACKER</p>
+        <h1>Stay on top of your attendance.</h1>
+        <p class="intro">Track classes, check your attendance percentage and stay aware of the 75% target.</p>
+        <a class="primary-link" href="#subjects">Manage subjects</a>
+      </div>
+      <div class="summary card">
+        <p class="muted">Overall attendance</p>
+        <div class="overall-number" id="overallPercent">0%</div>
+        <div class="progress"><div id="overallBar"></div></div>
+        <p class="muted" id="overallText">Add a subject to get started.</p>
+        <span class="status" id="overallStatus">No data yet</span>
+      </div>
+    </section>
+
+    <section class="section" id="subjects">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR CLASSES</p><h2>My subjects</h2></div>
+        <p class="muted">Add a subject and update attendance after each class.</p>
+      </div>
+
+      <form class="card add-form" id="subjectForm">
+        <label>Subject name<input id="subjectName" type="text" maxlength="35" placeholder="e.g. Mathematics" required></label>
+        <label>Classes attended<input id="attended" type="number" min="0" step="1" value="0" required></label>
+        <label>Total classes<input id="total" type="number" min="0" step="1" value="0" required></label>
+        <button class="primary-button" type="submit">Add subject</button>
+        <p class="form-error" id="formError" aria-live="polite"></p>
+      </form>
+
+      <div class="subject-grid" id="subjectList">
+        <p class="empty muted">No subjects added yet.</p>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <p class="eyebrow">ABOUT THE PROJECT</p>
+      <h2>Make attendance easier to manage.</h2>
+      <p>AttendEase is a simple website that helps students maintain a record of their class attendance. It calculates attendance automatically and gives a reminder when it falls below the 75% target.</p>
+      <p class="note">Your entries are saved in this browser using Local Storage. AttendEase is an independent tracker and is not connected to official university records.</p>
+    </section>
+  </main>
+
+  <footer>AttendEase · Student Attendance Tracker</footer>
+  <script src="script.js"></script>
+</body>
+</html>
